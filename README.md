@@ -1,17 +1,142 @@
-# MedFind
+MedFind
 
-> **Emergency-Aware Medicine Discovery & Care Access**  
-> *BMSCE CSE Semester 5 Mini Project (October 2026)*
+Smart Medicine Availability & Healthcare Discovery Platform
 
-MedFind is an Android-first mobile discovery application designed to eliminate information friction when searching for prescribed medicines across community pharmacies and locating nearby healthcare directory contacts.
+* Overview
 
-Rather than making unverified claims of "live" inventory, MedFind introduces an **honest freshness indicator** that tells users exactly which pharmacy reported stock, what the availability level was, and how many minutes or hours ago it was confirmed.
+MedFind is a cross-platform mobile application designed to simplify medicine discovery by helping users locate medicines across nearby pharmacies and discover healthcare facilities based on their location.
+
+Finding a prescribed medicine can be challenging when nearby pharmacies have limited stock information. People often need to contact or physically visit multiple pharmacies before finding the required medicine. MedFind addresses this problem through location-based pharmacy discovery, freshness-aware stock information, and healthcare facility search.
+
+The application introduces a freshness-aware medicine availability system that helps users understand how recently a pharmacy's stock information was reported. It also incorporates multilingual accessibility, privacy-conscious location handling, and local data management to provide a more reliable and accessible experience.
+
+* Problem Statement
+
+Medicine availability information is often fragmented across individual pharmacies. Users may struggle to:
+
+- Identify pharmacies that stock a particular medicine.
+- Determine whether reported availability information is recent.
+- Find nearby hospitals and healthcare facilities.
+- Distinguish between different medicine formulations.
+- Access healthcare discovery services in their preferred language.
+
+MedFind aims to reduce this friction through a centralized, location-aware medicine discovery experience.
+
+* Key Features
+
+1. Medicine Discovery
+- Search for medicines and explore reported availability across pharmacies.
+- Discover nearby pharmacies through location-based search.
+- Support medicine formulation matching to help distinguish medicines with different formulations.
+- Display availability information with freshness indicators.
+
+2. Freshness-Aware Stock Intelligence
+
+MedFind incorporates a deterministic stock freshness classification system to communicate how recently availability information was updated.
+
+| Stock status | Last reported update |
+|---|---|
+| Recent | 0–30 minutes |
+| Aging | 31–120 minutes |
+| Stale | More than 120 minutes |
+| Unreported | No update available |
+
+This classification helps users interpret stock information more carefully and reduces reliance on outdated availability reports.
+
+3. Nearby Healthcare Discovery
+- Discover nearby healthcare facilities using OpenStreetMap.
+- Retrieve facility information through the Overpass API.
+- Support nearby care and emergency-oriented discovery workflows.
+- Provide direct telephone dialer access through `tel:` links where applicable.
+
+4. Pharmacist Stock Updates
+- Support pharmacist-facing stock reporting.
+- Incorporate role-based access control for stock update workflows.
+- Allow availability information to be updated and classified according to its reporting time.
+
+5. Multilingual Interface
+
+The application supports:
+- English
+- Kannada
+- Hindi
+
+The multilingual interface improves accessibility for users with different language preferences.
+
+6. Personal Medicine Management
+- Maintain a personal medicine box using local application storage.
+- Support medicine expiry-date parsing.
+- Apply a 30-item storage limit.
+- Provide local data-clearing functionality.
+
+7. Privacy and Data Management
+- Apply GPS coordinate truncation to reduce location precision.
+- Use AsyncStorage for local data persistence.
+- Include local data-clearing safeguards.
+- Avoid unnecessarily retaining precise location information.
+
+8. Caching and Reliability
+- Implement a 24-hour cache for healthcare facility discovery.
+- Incorporate fallback mechanisms for external facility discovery failures.
+- Reduce repeated external API requests through cached results.
+
+9. Audit Logging
+- Incorporate SHA-256-based audit logging to support integrity-oriented audit records.
+
+* Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Mobile Development | React Native |
+| Framework | Expo SDK 58 |
+| Language | JavaScript / TypeScript |
+| Maps & Location Discovery | OpenStreetMap |
+| Facility Search | Overpass API |
+| Local Storage | AsyncStorage |
+| Security & Integrity | SHA-256 |
+| Testing | Automated Testing |
+
+* Technical Highlights
+
+- Designed a deterministic, time-based stock freshness classification engine.
+- Integrated location-based healthcare discovery using OpenStreetMap and Overpass.
+- Incorporated location precision reduction for privacy-conscious location handling.
+- Implemented local persistence and storage management using AsyncStorage.
+- Designed caching and fallback workflows for external facility discovery.
+- Incorporated multilingual application support and role-based stock reporting.
+
+* Testing & Validation
+
+At the latest reported development checkpoint:
+- 131 automated tests were reported as passing.
+- Zero TypeScript errors were reported.
+- Zero runtime warnings were reported.
+
+These results reflect the reported development checkpoint and should be updated when the repository's current test suite is run.
+
+* Future Enhancements
+
+- Pilot deployment with local pharmacies.
+- Integration with pharmacy point-of-sale systems.
+- Empirical validation of medicine availability search results.
+- Expansion of pharmacy participation.
+- Improvements to stock reporting and availability verification.
+
+* Project Status
+
+Approximately 85% complete at the last reported development checkpoint.
+
+MedFind is being developed as a privacy-conscious, location-aware medicine discovery platform with an emphasis on stock freshness, accessibility, and application reliability.
 
 ---
 
-## ✨ Features
+Developed by: Vipul Adlak
+Project: MedFind – Medicine Availability & Discovery Platform
+---
 
-- **Honest Stock Freshness System**:
+* Features
+
+-Honest Stock Freshness System**:
   - Displays explicit time-stamped stock snapshots across 4 clear freshness tiers:
     - 🟢 **Recent** (Confirmed ≤ 30 mins ago): Highest confidence for immediate visits.
     - 🟡 **Aging** (Confirmed 31–120 mins ago): Useful reference, call store to confirm.
